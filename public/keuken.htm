@@ -1,0 +1,202 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check" />
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+* {
+box-sizing: border-box;
+margin: 0;
+font-family: Lato;
+overflow-x: hidden;
+}
+
+.view {
+width: 100vw;
+display: flex;
+flex-direction: column;
+padding: 20px;
+gap: 10px;
+}
+
+.item {
+width: 100%;
+border: 1px solid black;
+padding: 10px;
+display: grid;
+grid-template-columns: 1fr 1fr 2fr 6fr;
+align-items: center;
+font-size: 25px;
+border-radius: 20px;
+}
+
+.item * {
+user-select: none;
+}
+
+.cb {
+height: 30px;
+width: 30px;
+border-radius: 50%;
+border: 1px solid black;
+display: flex;
+justify-content: center;
+align-items: center;
+border: 1px solid lightgrey;
+}
+
+.check {
+font-weight: bold;
+color: lightgrey;
+}
+
+.checked {
+color: lightgrey;
+}
+
+.checked .cb {
+background-color: lightgreen;
+border: 1px solid black;
+}
+
+.checked .cb .check {
+color: green;
+}
+
+.item span {
+font-size: 20px;
+}
+
+.item:nth-last-child(1) {
+margin-bottom: 50vh;
+}
+
+</style>
+
+<h1 style="text-align: center; padding: 30px 0;">Bestellingen</h1>
+
+<div class="view">
+
+<!--
+<div class="item">
+<div class="cb"><span class="material-symbols-outlined check">check</span></div>
+<p>19:03</p>
+<p>Henri</p>
+<p>Fanta</p>
+</div>
+-->
+
+</div>
+
+
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+const socket = io();
+
+socket.on("keuken", (msg) => {
+msg = msg.split(",");
+let naam = msg[0];
+let product = msg[1];
+let d = new Date();
+
+let hours = d.getHours().toString();
+let minutes = d.getMinutes().toString();
+
+if (hours.length == 1) {
+hours = "0" + hours;
+}
+
+if (minutes.length == 1) {
+minutes = "0" + minutes;
+}
+
+let tijd = `${hours}:${minutes}`;
+update([naam, product, tijd]);
+
+
+});
+
+
+
+
+
+const orders = [
+["Rob", "Fanta", "19:03"]
+];
+
+
+const view = document.querySelector(".view");
+
+
+/*
+orders.forEach(order => {
+let div = document.createElement("div");
+div.classList.add("item");
+let elem = `<div class="cb"><span class="material-symbols-outlined check">check</span></div><p>${order[2]}</p><p>${order[0]}</p><p>${order[1]}</p>`;
+div.innerHTML = elem;
+div.addEventListener("click", () => {
+div.classList.toggle("checked");
+});
+view.appendChild(div);
+});
+
+*/
+
+function update(order) {
+let div = document.createElement("div");
+div.classList.add("item");
+let elem = `<div class="cb"><span class="material-symbols-outlined check">check</span></div><p>${order[2]}</p><p>${order[0]}</p><p>${order[1]}</p>`;
+div.innerHTML = elem;
+div.addEventListener("click", () => {
+div.classList.toggle("checked");
+});
+view.appendChild(div);
+window.scrollTo(0, view.scrollHeight);
+}
+
+
+
+
+
+
+/*
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+update([3,3,3]);
+*/
+
+</script>
+
+
+
+
+
+
+
